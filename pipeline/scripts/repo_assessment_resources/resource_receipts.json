@@ -1,0 +1,16 @@
+[
+  {
+    "name": "sdg",
+    "url": "https://unstats.un.org/SDGAPI/v1/sdg/Goal/List?includechildren=true",
+    "retrieved_at": "2026-10-13T04:31:26.874021+00:00",
+    "bytes": 11379077,
+    "sha256": "aa66ad325ce809cb8e1df3afa698579b7d9d3611000842b6bf4a45ca0a4aeda8"
+  },
+  {
+    "name": "licenses",
+    "url": "https://spdx.org/licenses/licenses.json",
+    "retrieved_at": "2026-10-13T04:31:27.171831+00:00",
+    "bytes": 339359,
+    "sha256": "001f86240a9eee4fef6fb92911d8daafc3811b24a62859be325d83a8b06de99e"
+  }
+]

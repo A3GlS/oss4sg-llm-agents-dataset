@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "assessment_kind": "provisional_repository_assessment",
+  "certification": "not_a_formal_certification",
+  "repository": {
+    "url": "https://github.com/OWNER/REPO",
+    "commit": "REPLACE_WITH_FULL_GIT_COMMIT",
+    "name": "REPLACE"
+  },
+  "oss": {
+    "eligible": "uncertain",
+    "license_expression": null,
+    "license_evidence_ids": [],
+    "rationale": "REPLACE"
+  },
+  "purpose": {
+    "summary": "REPLACE",
+    "intended_beneficiaries": [],
+    "societal_problem": null,
+    "social_good_intent": "uncertain",
+    "evidence_ids": []
+  },
+  "oss4sg": {
+    "status": "REPLACE_WITH_YES_OR_NO",
+    "rationale": "REPLACE",
+    "evidence_ids": []
+  },
+  "sdg_assessment": {
+    "status": "REPLACE_WITH_YES_OR_NO",
+    "rationale": "REPLACE",
+    "goals": [],
+    "targets": []
+  },
+  "evidence": [],
+  "counterevidence": [],
+  "coverage": {
+    "scope": "pinned_repository_snapshot",
+    "entire_tree_inventory": true,
+    "tracked_file_count": 0,
+    "inspected_paths": [],
+    "unread_reason": "REPLACE: inventory does not imply every file was read",
+    "excluded_paths": [],
+    "limitations": [
+      "REPLACE: repository evidence does not prove measured social impact"
+    ]
+  },
+  "review": {
+    "human_validation": "not_performed",
+    "requires_human_review": true
+  }
+}

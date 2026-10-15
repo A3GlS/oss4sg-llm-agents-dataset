@@ -1,0 +1,712 @@
+{
+  "source_url": "https://spdx.org/licenses/licenses.json",
+  "license_list_version": "3.29.0",
+  "retrieved_at": "2026-10-13T04:31:27.171831+00:00",
+  "licenses": [
+    {
+      "id": "NGPL",
+      "name": "Nethack General Public License",
+      "reference": "https://spdx.org/licenses/NGPL.html"
+    },
+    {
+      "id": "MirOS",
+      "name": "The MirOS Licence",
+      "reference": "https://spdx.org/licenses/MirOS.html"
+    },
+    {
+      "id": "Multics",
+      "name": "Multics License",
+      "reference": "https://spdx.org/licenses/Multics.html"
+    },
+    {
+      "id": "Python-2.0.1",
+      "name": "Python License 2.0.1",
+      "reference": "https://spdx.org/licenses/Python-2.0.1.html"
+    },
+    {
+      "id": "APSL-1.0",
+      "name": "Apple Public Source License 1.0",
+      "reference": "https://spdx.org/licenses/APSL-1.0.html"
+    },
+    {
+      "id": "BSD-1-Clause",
+      "name": "BSD 1-Clause License",
+      "reference": "https://spdx.org/licenses/BSD-1-Clause.html"
+    },
+    {
+      "id": "MIT-Modern-Variant",
+      "name": "MIT License Modern Variant",
+      "reference": "https://spdx.org/licenses/MIT-Modern-Variant.html"
+    },
+    {
+      "id": "OSL-3.0",
+      "name": "Open Software License 3.0",
+      "reference": "https://spdx.org/licenses/OSL-3.0.html"
+    },
+    {
+      "id": "LPL-1.0",
+      "name": "Lucent Public License Version 1.0",
+      "reference": "https://spdx.org/licenses/LPL-1.0.html"
+    },
+    {
+      "id": "MIT-0",
+      "name": "MIT No Attribution",
+      "reference": "https://spdx.org/licenses/MIT-0.html"
+    },
+    {
+      "id": "ICU",
+      "name": "ICU License",
+      "reference": "https://spdx.org/licenses/ICU.html"
+    },
+    {
+      "id": "LiLiQ-R-1.1",
+      "name": "Licence Libre du Qu\u00e9bec \u2013 R\u00e9ciprocit\u00e9 version 1.1",
+      "reference": "https://spdx.org/licenses/LiLiQ-R-1.1.html"
+    },
+    {
+      "id": "Fair",
+      "name": "Fair License",
+      "reference": "https://spdx.org/licenses/Fair.html"
+    },
+    {
+      "id": "HPND",
+      "name": "Historical Permission Notice and Disclaimer",
+      "reference": "https://spdx.org/licenses/HPND.html"
+    },
+    {
+      "id": "NASA-1.3",
+      "name": "NASA Open Source Agreement 1.3",
+      "reference": "https://spdx.org/licenses/NASA-1.3.html"
+    },
+    {
+      "id": "MPL-2.0",
+      "name": "Mozilla Public License 2.0",
+      "reference": "https://spdx.org/licenses/MPL-2.0.html"
+    },
+    {
+      "id": "Zlib",
+      "name": "zlib License",
+      "reference": "https://spdx.org/licenses/Zlib.html"
+    },
+    {
+      "id": "LGPL-2.0-only",
+      "name": "GNU Library General Public License v2 only",
+      "reference": "https://spdx.org/licenses/LGPL-2.0-only.html"
+    },
+    {
+      "id": "MulanPSL-2.0",
+      "name": "Mulan Permissive Software License, Version 2",
+      "reference": "https://spdx.org/licenses/MulanPSL-2.0.html"
+    },
+    {
+      "id": "GPL-3.0-or-later",
+      "name": "GNU General Public License v3.0 or later",
+      "reference": "https://spdx.org/licenses/GPL-3.0-or-later.html"
+    },
+    {
+      "id": "GPL-2.0-only",
+      "name": "GNU General Public License v2.0 only",
+      "reference": "https://spdx.org/licenses/GPL-2.0-only.html"
+    },
+    {
+      "id": "Unlicense",
+      "name": "The Unlicense",
+      "reference": "https://spdx.org/licenses/Unlicense.html"
+    },
+    {
+      "id": "CERN-OHL-S-2.0",
+      "name": "CERN Open Hardware Licence Version 2 - Strongly Reciprocal",
+      "reference": "https://spdx.org/licenses/CERN-OHL-S-2.0.html"
+    },
+    {
+      "id": "BlueOak-1.0.0",
+      "name": "Blue Oak Model License 1.0.0",
+      "reference": "https://spdx.org/licenses/BlueOak-1.0.0.html"
+    },
+    {
+      "id": "OCLC-2.0",
+      "name": "OCLC Research Public License 2.0",
+      "reference": "https://spdx.org/licenses/OCLC-2.0.html"
+    },
+    {
+      "id": "LGPL-2.1-only",
+      "name": "GNU Lesser General Public License v2.1 only",
+      "reference": "https://spdx.org/licenses/LGPL-2.1-only.html"
+    },
+    {
+      "id": "APL-1.0",
+      "name": "Adaptive Public License 1.0",
+      "reference": "https://spdx.org/licenses/APL-1.0.html"
+    },
+    {
+      "id": "Unicode-3.0",
+      "name": "Unicode License v3",
+      "reference": "https://spdx.org/licenses/Unicode-3.0.html"
+    },
+    {
+      "id": "AAL",
+      "name": "Attribution Assurance License",
+      "reference": "https://spdx.org/licenses/AAL.html"
+    },
+    {
+      "id": "LiLiQ-P-1.1",
+      "name": "Licence Libre du Qu\u00e9bec \u2013 Permissive version 1.1",
+      "reference": "https://spdx.org/licenses/LiLiQ-P-1.1.html"
+    },
+    {
+      "id": "SPL-1.0",
+      "name": "Sun Public License v1.0",
+      "reference": "https://spdx.org/licenses/SPL-1.0.html"
+    },
+    {
+      "id": "Intel",
+      "name": "Intel Open Source License",
+      "reference": "https://spdx.org/licenses/Intel.html"
+    },
+    {
+      "id": "Artistic-1.0-Perl",
+      "name": "Artistic License 1.0 (Perl)",
+      "reference": "https://spdx.org/licenses/Artistic-1.0-Perl.html"
+    },
+    {
+      "id": "OSET-PL-2.1",
+      "name": "OSET Public License version 2.1",
+      "reference": "https://spdx.org/licenses/OSET-PL-2.1.html"
+    },
+    {
+      "id": "GPL-2.0-or-later",
+      "name": "GNU General Public License v2.0 or later",
+      "reference": "https://spdx.org/licenses/GPL-2.0-or-later.html"
+    },
+    {
+      "id": "LiLiQ-Rplus-1.1",
+      "name": "Licence Libre du Qu\u00e9bec \u2013 R\u00e9ciprocit\u00e9 forte version 1.1",
+      "reference": "https://spdx.org/licenses/LiLiQ-Rplus-1.1.html"
+    },
+    {
+      "id": "EUDatagrid",
+      "name": "EU DataGrid Software License",
+      "reference": "https://spdx.org/licenses/EUDatagrid.html"
+    },
+    {
+      "id": "CPL-1.0",
+      "name": "Common Public License 1.0",
+      "reference": "https://spdx.org/licenses/CPL-1.0.html"
+    },
+    {
+      "id": "CUA-OPL-1.0",
+      "name": "CUA Office Public License v1.0",
+      "reference": "https://spdx.org/licenses/CUA-OPL-1.0.html"
+    },
+    {
+      "id": "MIT",
+      "name": "MIT License",
+      "reference": "https://spdx.org/licenses/MIT.html"
+    },
+    {
+      "id": "Frameworx-1.0",
+      "name": "Frameworx Open License 1.0",
+      "reference": "https://spdx.org/licenses/Frameworx-1.0.html"
+    },
+    {
+      "id": "LPL-1.02",
+      "name": "Lucent Public License v1.02",
+      "reference": "https://spdx.org/licenses/LPL-1.02.html"
+    },
+    {
+      "id": "BSD-3-Clause-Open-MPI",
+      "name": "BSD 3-Clause Open MPI variant",
+      "reference": "https://spdx.org/licenses/BSD-3-Clause-Open-MPI.html"
+    },
+    {
+      "id": "EFL-1.0",
+      "name": "Eiffel Forum License v1.0",
+      "reference": "https://spdx.org/licenses/EFL-1.0.html"
+    },
+    {
+      "id": "APSL-1.1",
+      "name": "Apple Public Source License 1.1",
+      "reference": "https://spdx.org/licenses/APSL-1.1.html"
+    },
+    {
+      "id": "AGPL-3.0-or-later",
+      "name": "GNU Affero General Public License v3.0 or later",
+      "reference": "https://spdx.org/licenses/AGPL-3.0-or-later.html"
+    },
+    {
+      "id": "BSD-3-Clause",
+      "name": "BSD 3-Clause \"New\" or \"Revised\" License",
+      "reference": "https://spdx.org/licenses/BSD-3-Clause.html"
+    },
+    {
+      "id": "NTP",
+      "name": "NTP License",
+      "reference": "https://spdx.org/licenses/NTP.html"
+    },
+    {
+      "id": "BSD-3-Clause-LBNL",
+      "name": "Lawrence Berkeley National Labs BSD variant license",
+      "reference": "https://spdx.org/licenses/BSD-3-Clause-LBNL.html"
+    },
+    {
+      "id": "OGTSL",
+      "name": "Open Group Test Suite License",
+      "reference": "https://spdx.org/licenses/OGTSL.html"
+    },
+    {
+      "id": "MPL-2.0-no-copyleft-exception",
+      "name": "Mozilla Public License 2.0 (no copyleft exception)",
+      "reference": "https://spdx.org/licenses/MPL-2.0-no-copyleft-exception.html"
+    },
+    {
+      "id": "VSL-1.0",
+      "name": "Vovida Software License v1.0",
+      "reference": "https://spdx.org/licenses/VSL-1.0.html"
+    },
+    {
+      "id": "CATOSL-1.1",
+      "name": "Computer Associates Trusted Open Source License 1.1",
+      "reference": "https://spdx.org/licenses/CATOSL-1.1.html"
+    },
+    {
+      "id": "CAL-1.0-Combined-Work-Exception",
+      "name": "Cryptographic Autonomy License 1.0 (Combined Work Exception)",
+      "reference": "https://spdx.org/licenses/CAL-1.0-Combined-Work-Exception.html"
+    },
+    {
+      "id": "CPAL-1.0",
+      "name": "Common Public Attribution License 1.0",
+      "reference": "https://spdx.org/licenses/CPAL-1.0.html"
+    },
+    {
+      "id": "GPL-3.0-only",
+      "name": "GNU General Public License v3.0 only",
+      "reference": "https://spdx.org/licenses/GPL-3.0-only.html"
+    },
+    {
+      "id": "W3C",
+      "name": "W3C Software Notice and License (2002-12-31)",
+      "reference": "https://spdx.org/licenses/W3C.html"
+    },
+    {
+      "id": "UPL-1.0",
+      "name": "Universal Permissive License v1.0",
+      "reference": "https://spdx.org/licenses/UPL-1.0.html"
+    },
+    {
+      "id": "OLDAP-2.8",
+      "name": "Open LDAP Public License v2.8",
+      "reference": "https://spdx.org/licenses/OLDAP-2.8.html"
+    },
+    {
+      "id": "OSL-2.0",
+      "name": "Open Software License 2.0",
+      "reference": "https://spdx.org/licenses/OSL-2.0.html"
+    },
+    {
+      "id": "ECL-1.0",
+      "name": "Educational Community License v1.0",
+      "reference": "https://spdx.org/licenses/ECL-1.0.html"
+    },
+    {
+      "id": "Motosoto",
+      "name": "Motosoto License",
+      "reference": "https://spdx.org/licenses/Motosoto.html"
+    },
+    {
+      "id": "BSL-1.0",
+      "name": "Boost Software License 1.0",
+      "reference": "https://spdx.org/licenses/BSL-1.0.html"
+    },
+    {
+      "id": "Artistic-2.0",
+      "name": "Artistic License 2.0",
+      "reference": "https://spdx.org/licenses/Artistic-2.0.html"
+    },
+    {
+      "id": "CNRI-Python-GPL-Compatible",
+      "name": "CNRI Python Open Source GPL Compatible License Agreement",
+      "reference": "https://spdx.org/licenses/CNRI-Python-GPL-Compatible.html"
+    },
+    {
+      "id": "RPL-1.1",
+      "name": "Reciprocal Public License 1.1",
+      "reference": "https://spdx.org/licenses/RPL-1.1.html"
+    },
+    {
+      "id": "Entessa",
+      "name": "Entessa Public License v1.0",
+      "reference": "https://spdx.org/licenses/Entessa.html"
+    },
+    {
+      "id": "MS-RL",
+      "name": "Microsoft Reciprocal License",
+      "reference": "https://spdx.org/licenses/MS-RL.html"
+    },
+    {
+      "id": "Jam",
+      "name": "Jam License",
+      "reference": "https://spdx.org/licenses/Jam.html"
+    },
+    {
+      "id": "W3C-20150513",
+      "name": "W3C Software Notice and Document License (2015-05-13)",
+      "reference": "https://spdx.org/licenses/W3C-20150513.html"
+    },
+    {
+      "id": "Unicode-DFS-2016",
+      "name": "Unicode License Agreement - Data Files and Software (2016)",
+      "reference": "https://spdx.org/licenses/Unicode-DFS-2016.html"
+    },
+    {
+      "id": "APSL-1.2",
+      "name": "Apple Public Source License 1.2",
+      "reference": "https://spdx.org/licenses/APSL-1.2.html"
+    },
+    {
+      "id": "Sleepycat",
+      "name": "Sleepycat License",
+      "reference": "https://spdx.org/licenses/Sleepycat.html"
+    },
+    {
+      "id": "SISSL",
+      "name": "Sun Industry Standards Source License v1.1",
+      "reference": "https://spdx.org/licenses/SISSL.html"
+    },
+    {
+      "id": "OSL-1.0",
+      "name": "Open Software License 1.0",
+      "reference": "https://spdx.org/licenses/OSL-1.0.html"
+    },
+    {
+      "id": "EPL-1.0",
+      "name": "Eclipse Public License 1.0",
+      "reference": "https://spdx.org/licenses/EPL-1.0.html"
+    },
+    {
+      "id": "WordNet",
+      "name": "WordNet License",
+      "reference": "https://spdx.org/licenses/WordNet.html"
+    },
+    {
+      "id": "APSL-2.0",
+      "name": "Apple Public Source License 2.0",
+      "reference": "https://spdx.org/licenses/APSL-2.0.html"
+    },
+    {
+      "id": "OFL-1.1-no-RFN",
+      "name": "SIL Open Font License 1.1 with no Reserved Font Name",
+      "reference": "https://spdx.org/licenses/OFL-1.1-no-RFN.html"
+    },
+    {
+      "id": "LGPL-3.0-only",
+      "name": "GNU Lesser General Public License v3.0 only",
+      "reference": "https://spdx.org/licenses/LGPL-3.0-only.html"
+    },
+    {
+      "id": "CAL-1.0",
+      "name": "Cryptographic Autonomy License 1.0",
+      "reference": "https://spdx.org/licenses/CAL-1.0.html"
+    },
+    {
+      "id": "CDDL-1.1",
+      "name": "Common Development and Distribution License 1.1",
+      "reference": "https://spdx.org/licenses/CDDL-1.1.html"
+    },
+    {
+      "id": "LGPL-2.0-or-later",
+      "name": "GNU Library General Public License v2 or later",
+      "reference": "https://spdx.org/licenses/LGPL-2.0-or-later.html"
+    },
+    {
+      "id": "Python-2.0",
+      "name": "Python License 2.0",
+      "reference": "https://spdx.org/licenses/Python-2.0.html"
+    },
+    {
+      "id": "MS-PL",
+      "name": "Microsoft Public License",
+      "reference": "https://spdx.org/licenses/MS-PL.html"
+    },
+    {
+      "id": "ISC",
+      "name": "ISC License",
+      "reference": "https://spdx.org/licenses/ISC.html"
+    },
+    {
+      "id": "ALGLIB-Documentation",
+      "name": "ALGLIB Documentation License",
+      "reference": "https://spdx.org/licenses/ALGLIB-Documentation.html"
+    },
+    {
+      "id": "EUPL-1.2",
+      "name": "European Union Public License 1.2",
+      "reference": "https://spdx.org/licenses/EUPL-1.2.html"
+    },
+    {
+      "id": "ZPL-2.0",
+      "name": "Zope Public License 2.0",
+      "reference": "https://spdx.org/licenses/ZPL-2.0.html"
+    },
+    {
+      "id": "CERN-OHL-W-2.0",
+      "name": "CERN Open Hardware Licence Version 2 - Weakly Reciprocal",
+      "reference": "https://spdx.org/licenses/CERN-OHL-W-2.0.html"
+    },
+    {
+      "id": "NCSA",
+      "name": "University of Illinois/NCSA Open Source License",
+      "reference": "https://spdx.org/licenses/NCSA.html"
+    },
+    {
+      "id": "IPL-1.0",
+      "name": "IBM Public License v1.0",
+      "reference": "https://spdx.org/licenses/IPL-1.0.html"
+    },
+    {
+      "id": "Apache-2.0",
+      "name": "Apache License 2.0",
+      "reference": "https://spdx.org/licenses/Apache-2.0.html"
+    },
+    {
+      "id": "IPA",
+      "name": "IPA Font License",
+      "reference": "https://spdx.org/licenses/IPA.html"
+    },
+    {
+      "id": "AGPL-3.0-only",
+      "name": "GNU Affero General Public License v3.0 only",
+      "reference": "https://spdx.org/licenses/AGPL-3.0-only.html"
+    },
+    {
+      "id": "CECILL-2.1",
+      "name": "CeCILL Free Software License Agreement v2.1",
+      "reference": "https://spdx.org/licenses/CECILL-2.1.html"
+    },
+    {
+      "id": "Artistic-1.0-cl8",
+      "name": "Artistic License 1.0 w/clause 8",
+      "reference": "https://spdx.org/licenses/Artistic-1.0-cl8.html"
+    },
+    {
+      "id": "OSL-2.1",
+      "name": "Open Software License 2.1",
+      "reference": "https://spdx.org/licenses/OSL-2.1.html"
+    },
+    {
+      "id": "ECL-2.0",
+      "name": "Educational Community License v2.0",
+      "reference": "https://spdx.org/licenses/ECL-2.0.html"
+    },
+    {
+      "id": "Naumen",
+      "name": "Naumen Public License",
+      "reference": "https://spdx.org/licenses/Naumen.html"
+    },
+    {
+      "id": "Xnet",
+      "name": "X.Net License",
+      "reference": "https://spdx.org/licenses/Xnet.html"
+    },
+    {
+      "id": "Artistic-1.0",
+      "name": "Artistic License 1.0",
+      "reference": "https://spdx.org/licenses/Artistic-1.0.html"
+    },
+    {
+      "id": "RPSL-1.0",
+      "name": "RealNetworks Public Source License v1.0",
+      "reference": "https://spdx.org/licenses/RPSL-1.0.html"
+    },
+    {
+      "id": "OFL-1.1",
+      "name": "SIL Open Font License 1.1",
+      "reference": "https://spdx.org/licenses/OFL-1.1.html"
+    },
+    {
+      "id": "MPL-1.1",
+      "name": "Mozilla Public License 1.1",
+      "reference": "https://spdx.org/licenses/MPL-1.1.html"
+    },
+    {
+      "id": "0BSD",
+      "name": "BSD Zero Clause License",
+      "reference": "https://spdx.org/licenses/0BSD.html"
+    },
+    {
+      "id": "OSC-1.0",
+      "name": "OSC License 1.0",
+      "reference": "https://spdx.org/licenses/OSC-1.0.html"
+    },
+    {
+      "id": "RSCPL",
+      "name": "Ricoh Source Code Public License",
+      "reference": "https://spdx.org/licenses/RSCPL.html"
+    },
+    {
+      "id": "PHP-3.01",
+      "name": "PHP License v3.01",
+      "reference": "https://spdx.org/licenses/PHP-3.01.html"
+    },
+    {
+      "id": "UCL-1.0",
+      "name": "Upstream Compatibility License v1.0",
+      "reference": "https://spdx.org/licenses/UCL-1.0.html"
+    },
+    {
+      "id": "BSD-2-Clause",
+      "name": "BSD 2-Clause \"Simplified\" License",
+      "reference": "https://spdx.org/licenses/BSD-2-Clause.html"
+    },
+    {
+      "id": "MPL-1.0",
+      "name": "Mozilla Public License 1.0",
+      "reference": "https://spdx.org/licenses/MPL-1.0.html"
+    },
+    {
+      "id": "PostgreSQL",
+      "name": "PostgreSQL License",
+      "reference": "https://spdx.org/licenses/PostgreSQL.html"
+    },
+    {
+      "id": "AFL-2.1",
+      "name": "Academic Free License v2.1",
+      "reference": "https://spdx.org/licenses/AFL-2.1.html"
+    },
+    {
+      "id": "LPPL-1.3c",
+      "name": "LaTeX Project Public License v1.3c",
+      "reference": "https://spdx.org/licenses/LPPL-1.3c.html"
+    },
+    {
+      "id": "EPL-2.0",
+      "name": "Eclipse Public License 2.0",
+      "reference": "https://spdx.org/licenses/EPL-2.0.html"
+    },
+    {
+      "id": "LGPL-3.0-or-later",
+      "name": "GNU Lesser General Public License v3.0 or later",
+      "reference": "https://spdx.org/licenses/LGPL-3.0-or-later.html"
+    },
+    {
+      "id": "PHP-3.0",
+      "name": "PHP License v3.0",
+      "reference": "https://spdx.org/licenses/PHP-3.0.html"
+    },
+    {
+      "id": "SimPL-2.0",
+      "name": "Simple Public License 2.0",
+      "reference": "https://spdx.org/licenses/SimPL-2.0.html"
+    },
+    {
+      "id": "AFL-1.2",
+      "name": "Academic Free License v1.2",
+      "reference": "https://spdx.org/licenses/AFL-1.2.html"
+    },
+    {
+      "id": "curl",
+      "name": "curl License",
+      "reference": "https://spdx.org/licenses/curl.html"
+    },
+    {
+      "id": "NPOSL-3.0",
+      "name": "Non-Profit Open Software License 3.0",
+      "reference": "https://spdx.org/licenses/NPOSL-3.0.html"
+    },
+    {
+      "id": "CNRI-Python",
+      "name": "CNRI Python License",
+      "reference": "https://spdx.org/licenses/CNRI-Python.html"
+    },
+    {
+      "id": "EFL-2.0",
+      "name": "Eiffel Forum License v2.0",
+      "reference": "https://spdx.org/licenses/EFL-2.0.html"
+    },
+    {
+      "id": "CDDL-1.0",
+      "name": "Common Development and Distribution License 1.0",
+      "reference": "https://spdx.org/licenses/CDDL-1.0.html"
+    },
+    {
+      "id": "EUPL-1.1",
+      "name": "European Union Public License 1.1",
+      "reference": "https://spdx.org/licenses/EUPL-1.1.html"
+    },
+    {
+      "id": "AFL-3.0",
+      "name": "Academic Free License v3.0",
+      "reference": "https://spdx.org/licenses/AFL-3.0.html"
+    },
+    {
+      "id": "BSD-ask-to-endorse",
+      "name": "BSD - ask to endorse",
+      "reference": "https://spdx.org/licenses/BSD-ask-to-endorse.html"
+    },
+    {
+      "id": "AFL-1.1",
+      "name": "Academic Free License v1.1",
+      "reference": "https://spdx.org/licenses/AFL-1.1.html"
+    },
+    {
+      "id": "CERN-OHL-P-2.0",
+      "name": "CERN Open Hardware Licence Version 2 - Permissive",
+      "reference": "https://spdx.org/licenses/CERN-OHL-P-2.0.html"
+    },
+    {
+      "id": "Nokia",
+      "name": "Nokia Open Source License",
+      "reference": "https://spdx.org/licenses/Nokia.html"
+    },
+    {
+      "id": "BSD-2-Clause-Patent",
+      "name": "BSD-2-Clause Plus Patent License",
+      "reference": "https://spdx.org/licenses/BSD-2-Clause-Patent.html"
+    },
+    {
+      "id": "ZPL-2.1",
+      "name": "Zope Public License 2.1",
+      "reference": "https://spdx.org/licenses/ZPL-2.1.html"
+    },
+    {
+      "id": "OFL-1.1-RFN",
+      "name": "SIL Open Font License 1.1 with Reserved Font Name",
+      "reference": "https://spdx.org/licenses/OFL-1.1-RFN.html"
+    },
+    {
+      "id": "AFL-2.0",
+      "name": "Academic Free License v2.0",
+      "reference": "https://spdx.org/licenses/AFL-2.0.html"
+    },
+    {
+      "id": "Apache-1.1",
+      "name": "Apache License 1.1",
+      "reference": "https://spdx.org/licenses/Apache-1.1.html"
+    },
+    {
+      "id": "RPL-1.5",
+      "name": "Reciprocal Public License 1.5",
+      "reference": "https://spdx.org/licenses/RPL-1.5.html"
+    },
+    {
+      "id": "OLFL-1.3",
+      "name": "Open Logistics Foundation License Version 1.3",
+      "reference": "https://spdx.org/licenses/OLFL-1.3.html"
+    },
+    {
+      "id": "LGPL-2.1-or-later",
+      "name": "GNU Lesser General Public License v2.1 or later",
+      "reference": "https://spdx.org/licenses/LGPL-2.1-or-later.html"
+    },
+    {
+      "id": "Watcom-1.0",
+      "name": "Sybase Open Watcom Public License 1.0",
+      "reference": "https://spdx.org/licenses/Watcom-1.0.html"
+    },
+    {
+      "id": "QPL-1.0",
+      "name": "Q Public License 1.0",
+      "reference": "https://spdx.org/licenses/QPL-1.0.html"
+    }
+  ]
+}
