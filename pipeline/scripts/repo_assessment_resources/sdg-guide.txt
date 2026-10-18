@@ -1,0 +1,99 @@
+SDG assessment reference: all 17 goals
+
+The official goal titles below are copied from the bundled United Nations resource. The explanations and evidence cautions are project-authored guidance, not official definitions, a complete list of target conditions, or automatic classification rules. They help identify candidates; the complete official target text remains authoritative.
+
+Start from NO for OSS4SG. A YES requires clear project-specific evidence of a deliberate social/environmental purpose, intended beneficiaries and a direct mechanism. Ordinary utility, free access, popularity, technical innovation, security/privacy features or API names alone do not establish that purpose. Do not invent beneficiaries, transfer another entity's mission, or present interpretation as an explicit source claim. Genuine educational, privacy/security, accessibility and documented secondary/historical purposes can qualify; no slogan, disadvantaged group, measured impact or primary/current-only mission is required. Challenge the strongest positive argument against the ordinary-utility explanation. An unsupported material link defeats YES; a hypothetical objection does not defeat clear evidence. Missing information is a limitation, not proof of universal absence.
+
+Assess all 17 SDGs independently using grounded functional or intended relevance. OSS4SG NO does not force SDG NO; SDG YES does not establish OSS4SG. Read the official conditions for specific targets. Do not convert general desirable words into unsupported target mappings.
+
+1. End poverty in all its forms everywhere
+Meaning: Poverty reduction, social protection, access to basic services and resources, and resilience of poor or vulnerable people.
+Evidence check: Look for an evidenced poverty-related problem and beneficiaries. Providing service information may help access; it does not demonstrate delivered services or reduced poverty.
+Official source: https://sdgs.un.org/goals/goal1
+
+2. End hunger, achieve food security and improved nutrition and promote sustainable agriculture
+Meaning: Hunger, access to sufficient nutritious food, sustainable agriculture and the livelihoods of food producers.
+Evidence check: Identify the documented food-security, nutrition or agricultural contribution. A food-related topic or product dataset alone does not establish that contribution.
+Official source: https://sdgs.un.org/goals/goal2
+
+3. Ensure healthy lives and promote well-being for all at all ages
+Meaning: Health, prevention and treatment, access to health services and medicines, and management of health risks.
+Evidence check: Connect an actual health feature or documented use to the precise target. Do not infer health outcomes from software availability or a medical keyword.
+Official source: https://sdgs.un.org/goals/goal3
+
+4. Ensure inclusive and equitable quality education and promote lifelong learning opportunities for all
+Meaning: Inclusive, equitable education and lifelong learning, including relevant skills and learning opportunities.
+Evidence check: Identify the intended learners and educational mechanism. Ordinary developer documentation alone does not establish an education-target contribution.
+Official source: https://sdgs.un.org/goals/goal4
+
+5. Achieve gender equality and empower all women and girls
+Meaning: Gender equality, empowerment of women and girls, and ending discrimination or violence affecting them.
+Evidence check: Identify the evidenced gender-related problem, beneficiaries and feature or use. General inclusion claims need a specific connection to the selected target.
+Official source: https://sdgs.un.org/goals/goal5
+
+6. Ensure availability and sustainable management of water and sanitation for all
+Meaning: Safe water and sanitation, water quality and sustainable management of water resources and related ecosystems.
+Evidence check: Identify the actual water or sanitation mechanism and target clause. A water-related dataset or map needs documented relevance beyond its topic.
+Official source: https://sdgs.un.org/goals/goal6
+
+7. Ensure access to affordable, reliable, sustainable and modern energy for all
+Meaning: Access to affordable, reliable and modern energy, renewable energy and energy efficiency.
+Evidence check: Show how the observed functionality or documented use addresses the selected energy target. Do not assume any monitoring or optimization software does so.
+Official source: https://sdgs.un.org/goals/goal7
+
+8. Promote sustained, inclusive and sustainable economic growth, full and productive employment and decent work for all
+Meaning: Inclusive economic development, productive employment, decent work and protection of workers.
+Evidence check: Identify the supported employment, livelihood or working-condition mechanism. Generic productivity benefits or possible commercial use are not enough.
+Official source: https://sdgs.un.org/goals/goal8
+
+9. Build resilient infrastructure, promote inclusive and sustainable industrialization and foster innovation
+Meaning: Resilient infrastructure, inclusive and sustainable industry, and research and technological capabilities in the contexts specified by targets.
+Evidence check: Software being innovative is not sufficient. For example, target 9.5 concerns research and technological capabilities of industrial sectors; explain the evidenced connection.
+Official source: https://sdgs.un.org/goals/goal9
+
+10. Reduce inequality within and among countries
+Meaning: Reducing inequality and improving inclusion and equal opportunity within and among countries.
+Evidence check: Identify the disadvantaged group or inequality and the feature addressing it. General accessibility or broad availability must be connected to the actual target wording.
+Official source: https://sdgs.un.org/goals/goal10
+
+11. Make cities and human settlements inclusive, safe, resilient and sustainable
+Meaning: Inclusive, safe, resilient and sustainable settlements, including housing, transport, planning and disaster-related protection.
+Evidence check: Relate the documented use to a particular settlement or resilience target. Generic mapping or location functionality alone is not sufficient.
+Official source: https://sdgs.un.org/goals/goal11
+
+12. Ensure sustainable consumption and production patterns
+Meaning: Sustainable resource use, production and consumption, waste and relevant information for sustainable development.
+Evidence check: For target 12.8, show how the information concerns sustainable development and lifestyles in harmony with nature. Public price data or information availability alone does not prove this connection.
+Official source: https://sdgs.un.org/goals/goal12
+
+13. Take urgent action to combat climate change and its impacts
+Meaning: Climate action, adaptation, resilience and capacity to address climate change and its impacts.
+Evidence check: Identify a climate-specific feature or documented use and target clause. Do not assume weather data or generic environmental software contributes to every climate target.
+Official source: https://sdgs.un.org/goals/goal13
+
+14. Conserve and sustainably use the oceans, seas and marine resources for sustainable development
+Meaning: Conservation and sustainable use of marine resources and ecosystems, including marine pollution and ecosystem protection.
+Evidence check: Identify the marine problem and the observed protection, management or other target-relevant mechanism. An ocean-related topic alone is insufficient.
+Official source: https://sdgs.un.org/goals/goal14
+
+15. Protect, restore and promote sustainable use of terrestrial ecosystems, sustainably manage forests, combat desertification, and halt and reverse land degradation and halt biodiversity loss
+Meaning: Terrestrial and inland freshwater ecosystems, forests, land degradation, biodiversity and habitat protection.
+Evidence check: Identify the ecosystem, conservation or land-management mechanism. Generic land maps or datasets require an evidenced connection to a target.
+Official source: https://sdgs.un.org/goals/goal15
+
+16. Promote peaceful and inclusive societies for sustainable development, provide access to justice for all and build effective, accountable and inclusive institutions at all levels
+Meaning: Peaceful and inclusive societies, justice, accountable institutions and fundamental freedoms.
+Evidence check: Explain the particular justice, institutional or rights-related mechanism. Publishing arbitrary information or being transparent as a software project alone is insufficient.
+Official source: https://sdgs.un.org/goals/goal16
+
+17. Strengthen the means of implementation and revitalize the Global Partnership for Sustainable Development
+Meaning: The means of implementing sustainable development, including partnerships, cooperation, technology and statistical capacity in the contexts specified by targets.
+Evidence check: Identify the actual partnership or capacity-building mechanism and target conditions. Ordinary GitHub collaboration or knowledge sharing is not automatically a supported mapping.
+Official source: https://sdgs.un.org/goals/goal17
+
+Full official targets: sdg_targets.json. Read each exact candidate with:
+python3 /home/agent/workspace/assessment-resources/validate.py --target TARGET_ID
+The guide has no target-selection whitelist. Shortlist relevant targets from the official resource rather than forcing a goal from these broad explanations.
+
+Official resource source: https://unstats.un.org/SDGAPI/v1/sdg/Goal/List?includechildren=true
+Bundled resource retrieved: 2026-10-13T04:31:26.874021+00:00
