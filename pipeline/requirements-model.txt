@@ -1,0 +1,2 @@
+# Install on the CUDA/Linux model server, separately from the analysis environment.
+vllm
