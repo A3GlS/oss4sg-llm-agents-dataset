@@ -42,3 +42,4 @@ Where a port differs from the original script, the [measures guide](pipeline/scr
 | 14 December 2026 | Published the October dataset snapshot, licenses and issue forms (`fc9c9c7`). |
 | 14 December 2026 | Published the 11 remaining pipeline files and the README (`64fa1d5`). |
 | 14 December 2026 | Added this history page. |
+| 14 December 2026 | Imported the code and the 102 commits of [oss4sg-community-analysis](https://github.com/MohamadAshrafSalama/oss4sg-community-analysis), dated 5 August 2024 to 13 January 2026, into [earlier-studies/community-analysis](earlier-studies/community-analysis/). The commits are unchanged and keep the hashes they have in that repository. |
