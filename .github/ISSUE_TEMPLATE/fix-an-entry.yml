@@ -1,0 +1,19 @@
+name: Fix an entry
+description: Report a project that is mislabeled, or should not be in the dataset
+title: "Fix: owner/repo"
+labels: ["correction"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Repository in the dataset
+      placeholder: owner/repo
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Wrong SDG, not actually a social-good project, dead repository, duplicate, anything else.
+    validations:
+      required: true

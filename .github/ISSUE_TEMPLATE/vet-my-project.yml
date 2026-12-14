@@ -1,0 +1,31 @@
+name: Vet my project
+description: Ask for a repository to be assessed and added to the dataset
+title: "Vet: owner/repo"
+labels: ["vetting request"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Repository URL
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: textarea
+    id: purpose
+    attributes:
+      label: What social problem does it address, and who is it for?
+      description: Two or three sentences is enough. Point to the README or docs if they already say it.
+    validations:
+      required: true
+  - type: input
+    id: sdgs
+    attributes:
+      label: Which Sustainable Development Goals do you think it fits? (optional)
+      placeholder: e.g. SDG 3, SDG 10
+  - type: checkboxes
+    id: role
+    attributes:
+      label: Your relation to the project
+      options:
+        - label: I maintain or contribute to this project
+        - label: I am suggesting someone else's project
