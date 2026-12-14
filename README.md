@@ -81,6 +81,8 @@ Found a project that is mislabeled or should not be here? [Open a "Fix an entry"
 
 The dataset is updated in snapshots. Each one adds newly vetted projects and records the results of manual review.
 
+[`HISTORY.md`](HISTORY.md) records when the research was done and when each part was published here.
+
 ## License
 
 - Data in `dataset/`: [CC BY 4.0](LICENSE-DATA). Use it for anything, with credit.
