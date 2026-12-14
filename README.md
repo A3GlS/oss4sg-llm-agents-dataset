@@ -62,6 +62,10 @@ All of this runs on an open-weight model (GPT-OSS-120B), so the process can be r
 
 Every project in this snapshot passed the five-of-five vote. We are also checking each one by hand. The `human_review` column shows where a project stands, and it reads `pending` until a person has confirmed it. If you need a stricter set today, treat the list as strong candidates and check the ones you depend on.
 
+## The code
+
+The code that finds and assesses projects is in [`pipeline/`](pipeline/). It was written for a Slurm cluster with a self-hosted model, so running it takes some setup. Its README explains what each part does and what you need to change.
+
 ## Get your project vetted
 
 If you maintain a project that belongs here, or know of one, there are two ways to ask:
@@ -75,12 +79,13 @@ Found a project that is mislabeled or should not be here? [Open a "Fix an entry"
 
 ## What comes next
 
-The dataset is updated in snapshots. Each one adds newly vetted projects and records the results of manual review. The assessment code is being cleaned up and will be published in this repository.
+The dataset is updated in snapshots. Each one adds newly vetted projects and records the results of manual review.
 
 ## License
 
 - Data in `dataset/`: [CC BY 4.0](LICENSE-DATA). Use it for anything, with credit.
 - Code: [MIT](LICENSE).
+- Third-party material is listed in [NOTICE](NOTICE).
 
 The projects listed here belong to their own authors and carry their own licenses.
 

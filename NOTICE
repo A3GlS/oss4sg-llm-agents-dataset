@@ -1,0 +1,22 @@
+OSS4SG Dataset
+Copyright (c) 2026 Mohamed Ouf
+
+Code in this repository is released under the MIT License (see LICENSE).
+Data in dataset/ is released under CC BY 4.0 (see LICENSE-DATA).
+
+Material from other sources, which keeps its own terms:
+
+- pipeline/scripts/repo_assessment_resources/sdg_targets.json and sdg_goals.txt
+  contain the text of the United Nations Sustainable Development Goals and
+  targets, retrieved from the UN Statistics Division SDG API
+  (https://unstats.un.org/SDGAPI/v1/sdg/Goal/List).
+
+- pipeline/mining/spdx_licenses.json and
+  pipeline/scripts/repo_assessment_resources/osi_licenses.json come from the
+  SPDX License List (https://spdx.org/licenses/licenses.json).
+
+- The agent uses mini-SWE-agent (https://github.com/SWE-agent/mini-swe-agent),
+  installed as a dependency and not copied here.
+
+The repositories listed in the dataset belong to their authors and are covered
+by their own licenses.
