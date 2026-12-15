@@ -325,7 +325,7 @@ class AssessmentPipeline:
             raise ValueError("VM prefix must be a short lowercase name.")
         self.run_dir, self.resource_dir = Path(run_dir), Path(resource_dir)
         self.repositories = [repository_identity(value) for value in repositories]
-        pins = pinned_commits or {}
+        pins = {} if pinned_commits is None else pinned_commits
         if not isinstance(pins, dict):
             raise ValueError('Pinned commit map must be a JSON object.')
         for identity in self.repositories:
@@ -658,12 +658,16 @@ class AssessmentPipeline:
                 atomic_json(attempt / "timings.json", model_and_tool_metrics(attempt / "agent"))
                 if outcome["returncode"] != 0 or result.get("exit_status") != "Submitted":
                     raise RuntimeError("Agent did not submit a complete answer: " + str(result.get("exit_status", outcome["returncode"])))
-                # Actual Git metadata is recorded when available, never an inspection gate.
+                # Only explicit comparison pins require a verifiable checkout.
                 try:
                     inventory = self.backend.inventory(name)
                 except Exception as error:
                     inventory = {'unavailable': str(error)}
                 atomic_json(attempt / "tree-inventory.json", inventory)
+                expected = identity['expected_commit']
+                if expected is not None and inventory.get('commit') != expected:
+                    raise ValueError('Guest HEAD does not match pinned comparison commit '
+                                     f"{expected} (observed {inventory.get('commit') or 'unavailable'}).")
                 text = result.get('submission')
                 if not isinstance(text, str) or not text.strip():
                     raise ValueError('Agent did not return an answer.')
@@ -678,7 +682,8 @@ class AssessmentPipeline:
                 if form is not None:
                     atomic_json(attempt / "assessment.json", form)
                 atomic_json(attempt / "validation.json", {
-                    'valid': True, 'checks_performed': ['nonempty answer', 'durable response matches returned text'],
+                    'valid': True, 'checks_performed': ['nonempty answer', 'durable response matches returned text']
+                    + (['pinned comparison commit'] if expected is not None else []),
                     'source_checks_passed': False, 'source_evidence': {'valid': False, 'checks_performed': False},
                     'scope': 'Free inspection. No schema, quote, code-body, coverage or sufficiency gate.'})
                 if self.voter is not None:

@@ -288,6 +288,23 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(summary['counts']['failed'], 1)
         self.assertIn('pinned comparison', summary['projects'][0]['error'])
 
+    def test_unavailable_head_blocks_pinned_vote(self):
+        pipeline = self.make(['https://github.com/example/repo'], workers=1,
+                             pinned_commits={'example/repo': COMMIT})
+        with patch.object(pipeline.backend, 'inventory', side_effect=OSError('offline')), \
+                patch.object(pipeline, 'voter') as vote:
+            summary = pipeline.run()
+        vote.assert_not_called()
+        self.assertEqual(summary['counts']['failed'], 1)
+        self.assertIn('unavailable', summary['projects'][0]['error'])
+        attempt = Path(summary['projects'][0]['attempt'])
+        self.assertEqual(read_json(attempt / 'tree-inventory.json'), {'unavailable': 'offline'})
+
+    def test_unpinned_run_allows_unavailable_inventory(self):
+        pipeline = self.make(['https://github.com/example/repo'], workers=1)
+        with patch.object(pipeline.backend, 'inventory', side_effect=OSError('offline')):
+            self.assertEqual(pipeline.run()['counts']['completed'], 1)
+
     def test_native_journal_index_replays_full_outputs_and_timings(self):
         from agent_compaction import EventJournal
         directory = self.root / 'journal'
