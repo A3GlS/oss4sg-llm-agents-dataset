@@ -20,15 +20,26 @@ class DriverTests(unittest.TestCase):
         self.project, self.root = self.base/'project', self.base/'runs'
         (self.project/'scripts/repo_assessment').mkdir(parents=True)
         (self.project/'scripts/repo_assessment_resources').mkdir()
-        actual = Path(__file__).resolve().parents[2]/'output/five-vm-goal/prompt-comparison-plan/latin-square-plan.json'
-        self.plan = read_json(actual)
+        # Rotate the three strategies so each occupies each position once.
+        variants = ('baseline', 'evidence_first', 'target_first')
+        runs = []
+        for block in range(3):
+            for position in range(3):
+                sequence = len(runs) + 1
+                runs.append({'sequence': sequence, 'position_in_block': position + 1,
+                             'variant': variants[(position + block) % 3],
+                             'url': f'https://github.com/example/project-{block}',
+                             'run_dir': f'cell-{sequence}'})
+        self.plan = {'runs': runs, 'equal_settings': {
+            'workers': 1, 'steps': 50, 'agent_wall_seconds': 900,
+            'validation_rounds': 3, 'output_tokens': 8192, 'reasoning': 'medium'}}
         self.commits = {repository_identity(r['url'])['key']: 'a'*40 for r in self.plan['runs']}
         self.commit_map = self.base/'commits.json'
         atomic_json(self.commit_map, self.commits)
         self.calls = []
 
     def allocator(self, job):
-        return {'job': str(job), 'state': 'RUNNING', 'node': 'frnt206', 'remaining_seconds': 6000}
+        return {'job': str(job), 'state': 'RUNNING', 'node': 'compute-node', 'remaining_seconds': 6000}
 
     def spawn(self, argv, **kwargs):
         self.calls.append(argv)
@@ -40,7 +51,7 @@ class DriverTests(unittest.TestCase):
                   'archive_saved': True, 'reset_clean': True, 'task_id': 'b'*32+str(len(self.calls))}
         atomic_json(attempt/'status.json', status)
         atomic_json(attempt/'tree-inventory.json', {'commit': 'a'*40, 'tracked_file_count': 1})
-        atomic_json(attempt/'validation.json', {'valid': True})
+        atomic_json(attempt/'validation.json', {'valid': True, 'source_evidence': {'valid': True}})
         atomic_json(attempt/'assessment.json', {'evidence': [{'id': 'E1'}]})
         atomic_json(path/'run.json', {'prompt_variant': argv[argv.index('--variant')+1],
             'controller': {'pid': 333, 'host': 'compute-node.research-cluster.local', 'start_ticks': '444'}})
@@ -127,7 +138,7 @@ class DriverTests(unittest.TestCase):
         self.assertEqual(len(state['cells']), 1)
 
     def test_node_change_and_missing_archive_stop_before_next_cell(self):
-        observed = [self.allocator('1'), self.allocator('1'), {**self.allocator('1'), 'node': 'frnt207'}]
+        observed = [self.allocator('1'), self.allocator('1'), {**self.allocator('1'), 'node': 'another-node'}]
         state = self.run_driver(allocator=lambda job: observed.pop(0))
         self.assertEqual(state['phase'], 'needs_attention')
         self.assertEqual(len(self.calls), 1)
