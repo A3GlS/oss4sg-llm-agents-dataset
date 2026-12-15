@@ -1,0 +1,59 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.12', '3.14']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Validate public data and README counts
+        run: python -m unittest discover -s tests -v
+      - name: Check controller, review and assessment resources
+        working-directory: pipeline/scripts
+        run: >-
+          python -B -m unittest -v repo_assessment.test_pipeline
+          repo_assessment.test_latin_driver repo_assessment.test_voted_pipeline
+          repo_assessment_resources.test_resources
+
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [repository_collection, fingerprint]
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pipeline/scripts/${{ matrix.suite }}/requirements.txt
+      - run: python -m pip install -r scripts/${{ matrix.suite }}/requirements.txt
+      - if: matrix.suite == 'repository_collection'
+        run: python -m unittest discover -s scripts/repository_collection -v
+      - if: matrix.suite == 'fingerprint'
+        run: python -m unittest discover -s scripts/fingerprint -t . -v
