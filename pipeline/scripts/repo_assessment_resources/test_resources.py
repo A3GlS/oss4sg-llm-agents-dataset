@@ -164,38 +164,26 @@ class ResourceTests(unittest.TestCase):
             errors = module.validate_assessment(form)
             self.assertTrue(errors, row["project"])
             self.assertEqual(form, original)
-    def test_all_variants_require_full_ordinary_final_without_guest_writes(self):
+    def test_variants_change_strategy_only_and_leave_output_to_voters(self):
         tasks = []
-        for variant in prompts.VARIANTS:
+        for variant, strategy in prompts.STRATEGIES.items():
             prompt = prompts.render_prompt("https://github.com/example/fixture", variant, self.commit)
             task = prompt["task"]
-            self.assertIn("COMPLETE form as ordinary final JSON", task)
-            self.assertIn("do not write a second mandatory assessment.json", task)
+            self.assertEqual(task.count(strategy), 1)
+            self.assertIn("Your first answer is a draft", task)
+            self.assertIn("both answers and captured observations go to five voters", task)
+            self.assertIn("Ordinary text or JSON is accepted", task)
+            self.assertIn("voters return the specified JSON", prompt["system"])
             self.assertNotIn("--init", task)
             self.assertNotIn("--output", task)
-            self.assertIn("--describe", task)
-            self.assertIn("read_source.py", task)
-            self.assertIn("actual body", task)
-            self.assertIn("successful model-visible source read", task)
-            self.assertIn("If corrected evidence no longer supports a yes", task)
-            template = (ROOT / "survey-template.json").read_text().strip()
-            self.assertEqual(task.count(template), 1)
-            self.assertLess(task.index(template), task.index("--describe"))
-            self.assertIn("COMPLETE tracked-file inventory", task)
+            self.assertNotIn("assessment-progress.jsonl", task)
             self.assertIn(self.commit, task)
-            self.assertIn("assessment-progress.jsonl", task)
-            self.assertIn('"step": 1, "status": "done"', task)
-            self.assertIn("Report steps 1–8 through the bash tool and continue", task)
-            self.assertIn("Do not send a standalone assistant answer after each step", task)
-            self.assertIn("progress report, not proof of a correct judgment", task)
-            self.assertIn("status=blocked", task)
-            self.assertIn("status=not_applicable", task)
-            for step in range(1, 10):
-                self.assertIn("\n" + str(step) + ". ", task)
-            normalized = task.replace(prompts.STRATEGIES[variant], "<STRATEGY>")
-            normalized = normalized.replace('"variant": "' + variant + '"', '"variant": "<VARIANT>"')
-            tasks.append(normalized)
+            self.assertEqual(task.count((ROOT / "sdg-guide.txt").read_text()), 1)
+            tasks.append(task.replace(strategy, "<STRATEGY>"))
         self.assertEqual(len(set(tasks)), 1)
+        self.assertEqual(prompts.render_prompt("fixture"), prompts.render_prompt("fixture", "evidence_first"))
+        with self.assertRaisesRegex(ValueError, "Unknown prompt variant"):
+            prompts.render_prompt("fixture", "invalid")
 
     def test_official_target_lookup_reads_unchanged_resource(self):
         result = module.official_target("13.1")
@@ -245,10 +233,13 @@ class ResourceTests(unittest.TestCase):
         rendered = [prompts.render_prompt("https://github.com/example/fixture", variant) for variant in prompts.VARIANTS]
         self.assertEqual(len({r["system"] for r in rendered}), 1)
         system = rendered[0]["system"]
-        for phrase in ["research usefulness", "supported inference", "choose yes/no",
-                       "When changing a quote", "function, method or test body",
-                       "does not establish measured social impact"]:
+        for phrase in ["deliberate social or environmental purpose", "direct mechanism",
+                       "observed source passage and path/URL", "Do not invent beneficiaries",
+                       "strongest ordinary-utility explanation", "binary judgment",
+                       "without treating missing information as proof"]:
             self.assertIn(phrase, system)
+            for r in rendered:
+                self.assertIn(phrase, r["task"])
         for repo_name in ("Open Prices", "open-prices", "Ohana", "tasking-manager", "Click", "Requests"):
             self.assertNotIn(repo_name, system)
             for r in rendered: self.assertNotIn(repo_name, r["task"])
@@ -256,12 +247,13 @@ class ResourceTests(unittest.TestCase):
     def test_scope_and_target_wording_policy_is_shared(self):
         for variant in prompts.VARIANTS:
             rendered = prompts.render_prompt("https://github.com/example/fixture", variant)
-            self.assertIn("Do not claim what unread files contain or lack", rendered["system"])
-            self.assertIn("Lack of those words is not negative evidence", rendered["system"])
-            self.assertIn("Bound all conclusions to the evidence inspected", rendered["system"])
-            self.assertIn("no claims about unread files", rendered["task"])
-            self.assertIn("literal SDG names are absent", rendered["task"])
-            self.assertIn("choose no and explain the gap", rendered["task"])
+            for text in (rendered["system"], rendered["task"]):
+                self.assertIn("Do not claim failed reads succeeded", text)
+                self.assertIn("Assess all 17 SDGs independently", text)
+                self.assertIn("official target definitions", text)
+                self.assertIn("OSS4SG NO does not automatically make every SDG NO", text)
+            self.assertIn("Read the official conditions for specific targets", rendered["task"])
+            self.assertIn("sdg_targets.json", rendered["task"])
 
     def test_rendered_identity_is_literal_and_commands_are_quoted(self):
         url = 'https://github.com/example/{literal}?x="quoted"&y=$(do-not-execute)'
@@ -269,13 +261,15 @@ class ResourceTests(unittest.TestCase):
         resources = '/home/agent/workspace with spaces/resources'
         rendered = prompts.render_prompt(url, "evidence_first", self.commit, repo, resources)
         task = rendered["task"]
-        identity = json.JSONDecoder().raw_decode(task.split("Immutable repository identity (JSON):\n", 1)[1])[0]
+        identity = json.JSONDecoder().raw_decode(task.split("Repository identity:\n", 1)[1])[0]
         self.assertEqual(identity, {"url": url, "commit": self.commit, "repo_dir": repo,
-                                    "resource_dir": resources, "variant": "evidence_first"})
+                                    "resource_dir": resources})
         import shlex
         clone = next(line.strip() for line in task.splitlines() if line.strip().startswith("git clone "))
         self.assertEqual(shlex.split(clone), ["git", "clone", "--depth", "1", "--", url, repo])
-        self.assertIn("/home/agent/workspace with spaces/assessment-progress.jsonl", task)
+        lookup = next(line for line in task.splitlines() if line.startswith("python3 ") and "--target" in line)
+        self.assertEqual(shlex.split(lookup), ["python3", resources + "/validate.py", "--target", "TARGET_ID"])
+        self.assertIn(resources + "/sdg_targets.json", task)
         self.assertNotIn("REPOSITORY_URL", task)
         self.assertNotIn("PINNED_COMMIT_OR_NULL", task)
         self.assertNotIn("/home/agent/workspace/assessment-resources", task)

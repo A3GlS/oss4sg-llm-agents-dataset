@@ -15,7 +15,7 @@ Start from the project's scripts directory, INSIDE the existing Slurm allocation
     --variant evidence_first --hours 4 --steps 50 --seconds 5400 \
     --max-output-tokens 8192 --command-timeout 120
 
-The input is a JSON array of five distinct URLs, for example:
+The input is a JSON array of distinct URLs, for example:
   ["https://github.com/psf/requests", "https://github.com/pallets/flask"]
 Five workers use assessment-1 through assessment-5. All guests must be live and
 ready at a barrier before any assessment agent starts. Each worker gets two
@@ -27,43 +27,23 @@ time and queues requests. Four shared model admission locks reserve the fifth
 gateway slot for other users. This is not a claim of five simultaneous
 full-context generations or of exclusive CPU capacity.
 
-The agent clones INSIDE its guest, with a shallow HEAD snapshot by default,
-inventories all tracked paths, reads license/purpose/relevant implementation,
-and submits the full survey as ordinary final model JSON. After unchanged
-schema/source checks, the host mechanically saves that exact text and JSON
-data outside the guest. Optional guest drafts remain audit material and cannot
-override the authoritative final submission. Entire-tree inventory does not
-mean every file was semantically read. Full tracked history, submodule content,
-LFS blobs, build outputs and external documentation are not silently claimed
-covered; the form and source inventory retain scope/limitations.
+The agent clones the repository inside its guest. It chooses which files to
+inspect, writes an initial assessment and reviews it. The host checks that the
+answer is nonempty and matches the saved response. If a commit is pinned,
+a missing or different HEAD fails the attempt before voting. In unpinned
+runs, unavailable inventory is recorded and the assessment may continue.
 
-After completion the host independently checks survey schema/cross-field
-rules, assigned URL, commit, unmodified tracked source, path containment,
-tracked paths, exact quotations and line ranges from `git show`, recorded tool
-observation quotations, and the agent's inventory action. These checks establish
-source correspondence, not correctness of SDG interpretation. Surveys retain
-provisional/not-formally-certified/human-review-required fields.
+Investigation and review accept ordinary text or JSON. The controller saves
+assessment.txt, and assessment.json when it can extract a form. The optional
+schema and evidence validators apply to structured surveys only. A completed
+run does not certify the accuracy of quotes, coverage or labels.
 
-Each cited or claimed-inspected file must be read with the supplied canonical
-guest helper, for example:
-  python3 /home/agent/workspace/assessment-resources/read_source.py README.md 1 40
-It emits a complete bounded JSON frame tying exact text to path, Git HEAD and
-line range. Only frames bound to actual native bash calls and present in the
-model's actual role=tool request input establish inspection. Full raw transport
-output is audit material and does not prove the model saw an omitted section.
-At least one relevant implementation citation must have this observed proof.
-Filename listings, search filename hits and a path named in the form do not
-count as source inspection. Partial line reads remain partial coverage.
+Each attempt is retained at RUN/projects/ID/attempt-0001. Inspect identity.json,
+tree-inventory.json and validation.json for provenance and checks performed.
+The agent directory holds the response and trajectory. In results-only mode
+the guest is deleted directly without workspace export or reset.
 
-Each attempt is retained at RUN/projects/ID/attempt-0001. Its host files include
-the immutable task ID, prompts/resource hashes, raw final form, validated form,
-tracked inventory, verified excerpts, complete native trajectory and hash-linked
-raw events, actual guest/host resource samples, model/tool elapsed times, stdout,
-stderr, workspace tar.gz, and failure records. Credentials stay on the host and
-are redacted from native journals. Journaling records observations before model
-excerpting; it does not alter observations merely for storage.
-
-Before clearing a guest, its workspace is exported and the archive receipt
+In archive mode, before clearing a guest, its workspace is exported and the archive receipt
 retained. Reset discards the whole overlay from an immutable provisioned golden
 baseline. UUID canaries in workspace, /tmp, and ~/.cache must all disappear.
 The host records reset/readiness latency and confirms a clean workspace. A
@@ -100,7 +80,7 @@ Build small derived comparison tables:
 Controller tests (fakes; live VM/LLM acceptance must be run separately):
   PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v repo_assessment.test_pipeline
 
-Operational knobs: input URLs/fixed commits, worker count (1..5), VM prefix,
+Operational knobs: input URLs/fixed commits, worker count (1..10), VM prefix,
 CPUs/RAM/disk, guest duration, command timeout, agent steps/wall time, output
 token budget, reasoning effort, prompt variant, gateway base URL, shared request
 admission directory/slots, explicit incomplete retry, stop-at-end. Resource
