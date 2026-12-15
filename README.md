@@ -18,6 +18,7 @@
 <p align="center">
   <a href="https://oss4sg.tunedtiger1024.chatgpt.site/">Website</a> ·
   <a href="https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/releases/latest">Download</a> ·
+  <a href="#research-and-publications">Research</a> ·
   <a href="CONTRIBUTING.md">Contribute</a> ·
   <a href="#use-it">Use it</a> ·
   <a href="#how-a-project-gets-in">Method</a> ·
@@ -25,13 +26,34 @@
   <a href="HISTORY.md">History</a>
 </p>
 
-**The 19 October 2026 snapshot contains 359 candidate projects.** An LLM agent inspected each repository and five voters agreed on its social purpose. Of these projects, 350 have at least one UN Sustainable Development Goal (SDG) label. All 359 await human review.
+**Open Source Software for Social Good (OSS4SG)** includes projects like [Cboard](https://github.com/cboard-org/cboard/tree/074972386a790b5dcb83a77799f676f457042abe), which turns symbols into speech for people with communication difficulties. Who keeps tools like Cboard running? How often do newcomers become regular contributors?
+
+This dataset pairs evidence about each project's purpose with measures of its contributor community. The **19 October 2026 snapshot** contains 359 candidates. Five model votes supported each project’s inclusion, and 350 projects received at least one UN Sustainable Development Goal (SDG) label. **All 359 await human review.**
 
 [Download the CSV](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/releases/download/v1.0.0/projects.csv) · [Download the JSON](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/releases/download/v1.0.0/projects.json) · [Find a good first issue](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/labels/good%20first%20issue)
 
-| 359 projects | 17 goals covered | 343 not in the earlier list | 5 of 5 votes |
-| :---: | :---: | :---: | :---: |
-| in the October 2026 snapshot | every SDG has at least two projects | by Huang, Ford and Zimmermann (ICSE 2021) | needed for a project to be accepted |
+## Why this dataset matters
+
+**Which projects do researchers miss?** Our [ICSE study](https://doi.org/10.1145/3744916.3787782) drew on existing project catalogs. Here, we search GitHub directly and record why each candidate was selected. Comparing repository names with the list from [Huang, Ford and Zimmermann (ICSE 2021)](https://arxiv.org/abs/2104.12891), we found **16 projects in common and 343 additional candidates**. Researchers can check whether earlier findings hold across a wider set of projects.
+
+**How concentrated is the work?** In **76 of the 166 projects** with a [commit-based bus factor](pipeline/scripts/fingerprint/community.py), a single contributor made at least half the recorded commits. That gives maintainers a starting point for asking who else can review changes or prepare a release. Commit counts alone cannot tell us who has that knowledge. [Reproduce the count](#count-projects-where-one-person-made-at-least-half-the-commits).
+
+## Research and publications
+
+These publications by Mohamed Ouf and collaborators at Queen’s University and the University of Ottawa explain why we track turnover, repeat contributions and entry into the core team. The studies drew on earlier samples. The October snapshot is available for follow-up work.
+
+### Studies of OSS4SG communities
+
+| Publication | Finding and connection to the dataset |
+| --- | --- |
+| **ICSE 2026** · [An Empirical Analysis of Community and Coding Patterns in OSS4SG vs. Conventional OSS](https://doi.org/10.1145/3744916.3787782) · [Open paper](https://arxiv.org/abs/2601.03430) · [Code](earlier-studies/community-analysis/) | Across 1,039 repositories, OSS4SG communities showed more stable participation over the year. Use `joining_rate` and `leaving_rate` to study turnover in the new sample. |
+| **[EASE 2026](https://conf.researchr.org/details/ease-2026/ease-2026-research-papers/51/Do-Good-Stay-Longer-Temporal-Patterns-and-Predictors-of-Newcomer-to-Core-Transition)** · [Do Good, Stay Longer? Temporal Patterns and Predictors of Newcomer-to-Core Transitions in Conventional OSS and OSS4SG](https://arxiv.org/abs/2601.23142) · [Code](https://github.com/MohamadAshrafSalama/oss-newcomer-transitions) | The study followed 92,721 contributors across 375 projects. Newcomers in OSS4SG projects were more likely to reach the core team. The snapshot reports `monthly_core_transition_rate` for 124 projects. |
+| **Queen’s University, MASc thesis, 2026** · [Not All Open Source Is Alike: How Mission Shapes Open Source Communities](https://doi.org/10.83197/5711) · [Replication materials](https://github.com/MohamadAshrafSalama/oss4sg-thesis-replication) | Mohamed Ouf brings together three studies of project mission, participation and maintenance. The replication materials map each research question to the scripts and results behind it. |
+
+### Related research
+
+- **[EASE 2026](https://conf.researchr.org/details/ease-2026/ease-2026-short-papers-and-emerging-results/10/Same-Project-Different-Start-How-Contribution-Events-Shape-Activity-and-Retention-i)** · [Same Project, Different Start: How Contribution Events Shape Activity and Retention in Open Source](https://arxiv.org/abs/2604.22120) · [Code](https://github.com/MohamadAshrafSalama/oss-event-newcomers). Across 330 projects, newcomers who joined through events stayed a median of 8.2 months, compared with 4.8 months for matched independent newcomers. How people join matters when interpreting retention.
+- **[CASCON 2026](https://conf.researchr.org/details/cascon-2026/cascontechnical-papers2026/47/Open-Source-Is-Not-One-Thing-A-Typology-of-Open-Source-Software-Sub-Genres)** · [Open Source Is Not One Thing: A Typology of Open-Source Software Sub-Genres](https://arxiv.org/abs/2607.01750). The authors distinguish 14 types of open source, including OSS4SG. That distinction matters here because 240 of the 359 projects carry an education label. Check the [goal distribution](#what-is-in-the-snapshot) before generalizing to other domains.
 
 ## Use it
 
@@ -69,6 +91,20 @@ The files are in [`dataset/`](dataset/):
 
 Column descriptions are in [`dataset/README.md`](dataset/README.md).
 
+### Count projects where one person made at least half the commits
+
+A `bus_factor` of 1 means one contributor accounted for at least 50% of commits. Exclude blank measurements from the denominator.
+
+```python
+import csv
+
+with open("dataset/projects.csv", encoding="utf-8", newline="") as stream:
+    factors = [float(row["bus_factor"]) for row in csv.DictReader(stream)
+               if row["bus_factor"]]
+
+print(factors.count(1), "of", len(factors))  # 76 of 166
+```
+
 ## What is in the snapshot
 
 <picture>
@@ -103,8 +139,6 @@ Column descriptions are in [`dataset/README.md`](dataset/README.md).
 
 A project can have more than one goal, so the column adds up to more than 359. Education is heavily represented in this snapshot; later snapshots will widen the search in the other areas.
 
-Of the 359 projects, 343 are not in the earlier OSS4SG list by Huang, Ford and Zimmermann (ICSE 2021). The other 16 appear in both.
-
 ## How a project gets in
 
 We search GitHub for Open Source Software for Social Good (OSS4SG) and inspect the evidence in each repository. Maintainers can also suggest projects for assessment.
@@ -132,13 +166,7 @@ Every project in this snapshot passed the five-of-five vote. The `human_review` 
 
 The code that finds and assesses projects is in [`pipeline/`](pipeline/). It was written for a Slurm cluster with a self-hosted model, so running it takes some setup. Its README explains what each part does and what you need to change.
 
-## The research behind it
-
-This dataset continues a line of studies on how OSS4SG communities differ from conventional open source. The community measures in the pipeline are ports of the analysis code from those studies:
-
-- [oss4sg-community-analysis](https://github.com/MohamadAshrafSalama/oss4sg-community-analysis): community and coding patterns in OSS4SG and conventional open source (ICSE 2026). Its code and commit history are also kept here in [`earlier-studies/community-analysis`](earlier-studies/community-analysis/).
-- [oss-newcomer-transitions](https://github.com/MohamadAshrafSalama/oss-newcomer-transitions): how newcomers become core contributors in OSS and OSS4SG (EASE 2026).
-- [oss4sg-thesis-replication](https://github.com/MohamadAshrafSalama/oss4sg-thesis-replication): the MASc thesis that brings the studies together (Queen's University, 2026).
+The [community measures guide](pipeline/scripts/fingerprint/README.md) documents how this pipeline adapts the [earlier community analysis](https://github.com/MohamadAshrafSalama/oss4sg-community-analysis).
 
 ## Contribute
 
@@ -173,9 +201,9 @@ The projects listed here belong to their own authors and carry their own license
 
 ## Citing
 
-A paper describing the method is under review. Until it is out, please cite this repository:
+If you use the data, cite the [versioned release](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/releases/tag/v1.0.0). If you build on a study's methods or findings, cite the corresponding [publication](#research-and-publications) as well.
 
-```
-Mohamed Ouf. OSS4SG Dataset, October 2026 snapshot.
-https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset
+```text
+Mohamed Ouf (2026). OSS4SG Dataset, 19 October 2026 snapshot (v1.0.0).
+https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/releases/tag/v1.0.0
 ```
