@@ -1,12 +1,14 @@
 <h1 align="center">OSS4SG Dataset</h1>
 
 <p align="center">
-  <b>Open source projects built for social good, found and vetted by LLM agents,<br>
-  and tagged with the UN Sustainable Development Goals they serve.</b>
+  <b>Discover open source projects for social good.<br>
+  Explore their goals, review the evidence and study their contributor communities.</b>
 </p>
 
 <p align="center">
   <a href="https://oss4sg.tunedtiger1024.chatgpt.site/"><img alt="Browse the dataset" src="https://img.shields.io/badge/browse-the%20dataset-257de0"></a>
+  <a href="https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/actions/workflows/checks.yml"><img alt="Automated checks" src="https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/actions/workflows/checks.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/labels/good%20first%20issue"><img alt="Good first issues" src="https://img.shields.io/github/issues/MohamadAshrafSalama/oss4sg-llm-agents-dataset/good%20first%20issue?label=good%20first%20issues"></a>
   <img alt="359 projects" src="https://img.shields.io/badge/projects-359-257de0">
   <img alt="Snapshot October 2026" src="https://img.shields.io/badge/snapshot-October%202026-257de0">
   <a href="LICENSE-DATA"><img alt="Data licence CC BY 4.0" src="https://img.shields.io/badge/data-CC%20BY%204.0-00b894"></a>
@@ -15,33 +17,50 @@
 
 <p align="center">
   <a href="https://oss4sg.tunedtiger1024.chatgpt.site/">Website</a> ·
+  <a href="https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/releases/latest">Download</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a> ·
   <a href="#use-it">Use it</a> ·
   <a href="#how-a-project-gets-in">Method</a> ·
   <a href="#get-your-project-vetted">Submit a project</a> ·
   <a href="HISTORY.md">History</a>
 </p>
 
-A list of open source projects that exist to help people: tools for health, education, climate, civic participation, accessibility and more. Each project is tagged with the UN Sustainable Development Goals (SDGs) it works toward.
+**The 19 October 2026 snapshot contains 359 candidate projects.** An LLM agent inspected each repository and five voters agreed on its social purpose. Of these projects, 350 have at least one UN Sustainable Development Goal (SDG) label. All 359 await human review.
+
+[Download the CSV](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/releases/download/v1.0.0/projects.csv) · [Download the JSON](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/releases/download/v1.0.0/projects.json) · [Find a good first issue](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/labels/good%20first%20issue)
 
 | 359 projects | 17 goals covered | 343 not in the earlier list | 5 of 5 votes |
 | :---: | :---: | :---: | :---: |
 | in the October 2026 snapshot | every SDG has at least two projects | by Huang, Ford and Zimmermann (ICSE 2021) | needed for a project to be accepted |
 
-Open Source Software for Social Good (OSS4SG) is hard to study because nobody keeps a full list. The lists that exist depend on someone nominating a project. This dataset goes the other way: we search GitHub, look inside each repository, and keep the ones whose purpose is clearly social.
-
-**Current snapshot: 359 projects, 19 October 2026.** Browse them at [oss4sg.tunedtiger1024.chatgpt.site](https://oss4sg.tunedtiger1024.chatgpt.site/).
-
 ## Use it
+
+To list the 35 health projects, run this from the repository root with Python 3.10 or newer. No packages or API keys are needed.
+
+```python
+import csv
+
+with open("dataset/projects.csv", encoding="utf-8", newline="") as stream:
+    health = [row["repository"] for row in csv.DictReader(stream)
+              if "3" in row["sdgs"].split(";")]
+
+print(len(health), "health projects")
+print(*health[:5], sep="\n")
+```
+
+<details>
+<summary>Use pandas instead</summary>
 
 ```python
 import pandas as pd
 
 projects = pd.read_csv("dataset/projects.csv")
-
-# every project tagged with SDG 3 (good health and well-being)
-health = projects[projects["sdgs"].fillna("").str.split(";").apply(lambda goals: "3" in goals)]
+goals = projects["sdgs"].fillna("").str.split(";")
+health = projects[goals.apply(lambda values: "3" in values)]
 print(len(health), "health projects")
 ```
+
+</details>
 
 The files are in [`dataset/`](dataset/):
 
@@ -88,6 +107,8 @@ Of the 359 projects, 343 are not in the earlier OSS4SG list by Huang, Ford and Z
 
 ## How a project gets in
 
+We search GitHub for Open Source Software for Social Good (OSS4SG) and inspect the evidence in each repository. Maintainers can also suggest projects for assessment.
+
 ```mermaid
 flowchart LR
     A[GitHub search] --> B[Agent inspects the repository<br>in a fresh virtual machine]
@@ -105,7 +126,7 @@ flowchart LR
 
 All of this runs on an open-weight model (GPT-OSS-120B), so the process can be repeated without a paid API.
 
-Every project in this snapshot passed the five-of-five vote. We are also checking each one by hand. The `human_review` column shows where a project stands, and it reads `pending` until a person has confirmed it. If you need a stricter set today, treat the list as strong candidates and check the ones you depend on.
+Every project in this snapshot passed the five-of-five vote. The `human_review` column shows where a project stands, and it reads `pending` until a person has confirmed it. If you need a stricter set today, treat the list as strong candidates and check the ones you depend on.
 
 ## The code
 
@@ -119,20 +140,26 @@ This dataset continues a line of studies on how OSS4SG communities differ from c
 - [oss-newcomer-transitions](https://github.com/MohamadAshrafSalama/oss-newcomer-transitions): how newcomers become core contributors in OSS and OSS4SG (EASE 2026).
 - [oss4sg-thesis-replication](https://github.com/MohamadAshrafSalama/oss4sg-thesis-replication): the MASc thesis that brings the studies together (Queen's University, 2026).
 
+## Contribute
+
+New here? Try [explaining missing data](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues/2), [writing a two-goal example](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues/1) or [testing the charts](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues/3). The [contributor guide](CONTRIBUTING.md) walks through a first pull request and the offline tests.
+
+For a larger change, help [test the voting thresholds](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues/4) or [build the human review queue](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues/5).
+
 ## Get your project vetted
 
 If you maintain a project that belongs here, or know of one, there are two ways to ask:
 
-- [Open a "Vet my project" issue](../../issues/new?template=vet-my-project.yml) in this repository.
+- [Open a "Vet my project" issue](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues/new?template=vet-my-project.yml) in this repository.
 - Use the [submission form](https://oss4sg.tunedtiger1024.chatgpt.site/submit/) on the website.
 
 We run the same assessment on it and add it to the next snapshot if it passes.
 
-Found a project that is mislabeled or should not be here? [Open a "Fix an entry" issue](../../issues/new?template=fix-an-entry.yml).
+Found a project that is mislabeled or should not be here? [Open a "Fix an entry" issue](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues/new?template=fix-an-entry.yml).
 
 ## What comes next
 
-The dataset is updated in snapshots. Each one adds newly vetted projects and records the results of manual review.
+The next priorities are manual review of the current candidates, broader discovery outside education and reproducible exports. Follow the [open work](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues) or suggest a change.
 
 [`HISTORY.md`](HISTORY.md) records when the research was done and when each part was published here.
 

@@ -1,6 +1,6 @@
 # Project history
 
-The first public release on 14 December 2026 contains a dataset captured on 19 October. The dates below come from research run logs, saved source files and the website’s Git history. The three October commits in this repository were reconstructed on 14 December from saved development snapshots. Each one holds only files that are byte-identical to files in the snapshot of that date, placed at their published paths. Their author dates are the snapshot times and their commit dates are 14 December.
+The repository went public on 14 December 2026 with a dataset captured on 19 October. The dates below come from research run logs, saved source files and the website’s Git history. The three October commits in this repository were reconstructed on 14 December from saved development snapshots. Each one holds only files that are byte-identical to files in the snapshot of that date, placed at their published paths. Their author dates are the snapshot times and their commit dates are 14 December.
 
 ## Earlier work this project builds on
 
@@ -28,7 +28,7 @@ Where a port differs from the original script, the [measures guide](pipeline/scr
 
 ## How the October files became the public release
 
-**Pipeline.** The 19 October source snapshot contains byte-for-byte matches for 96 of the 107 files in the published pipeline, including 41 stored under different paths. Replaying the publication edits on the archived research package reproduces 10 more files. Those edits include removing cluster-specific run notes and revising instructions. The remaining file is the [public setup guide](pipeline/README.md).
+**Pipeline.** The 19 October source snapshot contains byte-for-byte matches for 96 of the 107 pipeline files in the [initial import](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/tree/64fa1d5/pipeline), including 41 stored under different paths. Replaying the publication edits on the archived research package reproduces 10 more files. Those edits include removing cluster-specific run notes and revising instructions. The remaining file is the [public setup guide](pipeline/README.md).
 
 **Dataset.** Rebuilding the [CSV](dataset/projects.csv) from the website’s October data produces an identical file. To reproduce the [JSON](dataset/projects.json), keep only monthly commit counts in each available history. This removes contributor names and other details from the histories of 241 projects. The [data dictionary](dataset/README.md) describes the published fields.
 
@@ -37,9 +37,10 @@ Where a port differs from the original script, the [measures guide](pipeline/scr
 | Date | Change |
 | --- | --- |
 | 15 October 2026 | 45 pipeline files from the first snapshot: community measures, repository collection and assessment (`81b393f`). |
-| 18 October 2026 | 16 more files, including SDG voting and the mining scripts (`1b97edc`). |
+| 18 October 2026 | 15 more pipeline files, including SDG voting and mining scripts, plus the data license (`1b97edc`). |
 | 19 October 2026 | 36 more files, including the virtual machine tooling and the model service (`7c65866`). |
 | 14 December 2026 | Published the October dataset snapshot, licenses and issue forms (`fc9c9c7`). |
 | 14 December 2026 | Published the 11 remaining pipeline files and the README (`64fa1d5`). |
 | 14 December 2026 | Added this history page. |
 | 14 December 2026 | Imported the code and the 102 commits of [oss4sg-community-analysis](https://github.com/MohamadAshrafSalama/oss4sg-community-analysis), dated 5 August 2024 to 13 January 2026, into [earlier-studies/community-analysis](earlier-studies/community-analysis/). The commits are unchanged and keep the hashes they have in that repository. |
+| 14 December 2026 | Added offline checks for the snapshot and pipeline, enforced pinned revisions during comparisons, and fixed prompt variants. The published dataset stayed unchanged. |

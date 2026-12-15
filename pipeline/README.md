@@ -83,13 +83,14 @@ python -m scripts.fingerprint run \
 
 ## Tests
 
-The controller and the resource bundle have tests that use fakes, so they need no VM or model:
+From this directory, run the controller, voting, comparison and resource tests with Python and Git. They use simulated workers and temporary repositories.
 
 ```bash
 cd scripts
-python3 -m unittest -v repo_assessment.test_pipeline
-python3 repo_assessment_resources/test_resources.py -v
+python3 -B -m unittest -v repo_assessment.test_pipeline repo_assessment.test_latin_driver repo_assessment.test_voted_pipeline repo_assessment_resources.test_resources
 ```
+
+See the [contributor guide](../CONTRIBUTING.md) for data checks and the two additional suites with dependencies.
 
 ## Known limits
 

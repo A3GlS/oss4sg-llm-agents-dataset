@@ -17,3 +17,9 @@ body:
       description: Wrong SDG, not actually a social-good project, dead repository, duplicate, anything else.
     validations:
       required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Public evidence for the correction
+      description: Link the relevant documentation or source at the assessed revision if possible.
+      placeholder: https://github.com/owner/repo/blob/COMMIT/README.md

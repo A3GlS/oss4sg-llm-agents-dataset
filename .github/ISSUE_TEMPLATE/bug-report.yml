@@ -1,0 +1,29 @@
+name: Report a bug
+description: Reproduce an error in the tooling, examples or data format
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a mislabeled project, use [Fix an entry](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues/new?template=fix-an-entry.yml).
+        Remove credentials, personal information and private paths before posting.
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the command or a small public example and the version or commit.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened instead?
+      description: A short error message is enough.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and Python version, if relevant
+      placeholder: Ubuntu, Python 3.12
