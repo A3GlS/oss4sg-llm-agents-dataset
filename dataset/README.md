@@ -28,7 +28,42 @@ Snapshot: 19 October 2026.
 | `bus_factor` | Commit-based bus factor |
 | `measured_at` | When the commit history was read |
 
+## Example: projects serving SDG 3 and SDG 4
+
+From the repository root, use Python's standard-library `csv` module to print the repositories tagged with both goals and their total:
+
+```python
+import csv
+
+with open("dataset/projects.csv", encoding="utf-8", newline="") as file:
+    projects = csv.DictReader(file)
+    matches = []
+    for row in projects:
+        sdgs = set(row["sdgs"].split(";"))
+        if {"3", "4"}.issubset(sdgs):
+            matches.append(row["repository"])
+
+for repository in matches:
+    print(repository)
+print(f"Total: {len(matches)}")
+```
+
+Splitting `sdgs` on `;` compares whole goal numbers, so goal `3` does not match `13`. An empty `sdgs` field produces no matches.
+
 Community measures are empty when a project is too small or too young to measure. A project needs at least 10 commits and three contributors, and joining and leaving rates need at least one full quarter. That leaves 166 projects with the structural measures, 198 with joining and leaving rates, and 124 with a core transition rate.
+
+## Missing values
+
+An empty CSV field and JSON `null` mean a value was not measured or is unavailable; they are not zero. For example, `2023anita/codex-dynamic-workflows-enhanced` has an empty `core_contributors` field (`metrics.core: null` in JSON), while its `leaving_rate` is `0.0` (`metrics.leave: 0.0` in JSON), a measured zero.
+
+Some JSON entries have an empty `history` object, such as `openfoodfoundation/openfoodnetwork`. This means no monthly history was saved. Check for `monthly` before reading it:
+
+```python
+history = project.get("history", {})
+if "monthly" in history:
+    for entry in history["monthly"]:
+        print(entry["month"], entry["commits"])
+```
 
 ## projects.json
 
