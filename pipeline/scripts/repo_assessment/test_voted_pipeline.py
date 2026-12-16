@@ -9,6 +9,45 @@ from . import test_pipeline as fixtures
 from .storage import atomic_json, read_json
 from agent_survey import SurveyValidator
 from .runtime import ResearchVMs
+from sdg_voting import aggregate
+
+
+class AggregateTests(TestCase):
+    @staticmethod
+    def vote(*, project='yes', goal='yes', target='yes'):
+        return {
+            'oss4sg': {'status': project},
+            'goals': [{'goal': g, 'status': goal if g == 4 else 'no'} for g in range(1, 18)],
+            'targets': [{'target_id': '4.1', 'status': target}],
+        }
+
+    def test_project_requires_five_yes_votes(self):
+        votes = [self.vote() for _ in range(5)]
+        self.assertEqual(aggregate(votes)['oss4sg']['status'], 'yes')
+        votes[2] = self.vote(project='no')
+        self.assertEqual(aggregate(votes)['oss4sg']['status'], 'no')
+
+    def test_goal_and_reported_target_each_require_three_yes_votes(self):
+        for goal_yes, target_yes, expected_goal, expected_target in [
+            (3, 2, 'yes', 'no'),
+            (2, 3, 'no', 'yes'),
+        ]:
+            with self.subTest(goal_yes=goal_yes, target_yes=target_yes):
+                votes = [self.vote(goal='yes' if i < goal_yes else 'no',
+                                   target='yes' if i < target_yes else 'no') for i in range(5)]
+                result = aggregate(votes)
+                self.assertEqual(result['goals']['4']['status'], expected_goal)
+                self.assertEqual(result['targets']['4.1']['status'], expected_target)
+
+    def test_four_responses_leave_decisions_incomplete(self):
+        for fourth in ('yes', 'no'):
+            with self.subTest(fourth=fourth):
+                votes = [self.vote() for _ in range(3)]
+                votes.append(self.vote(project=fourth, goal=fourth, target=fourth))
+                result = aggregate(votes)
+                for decision in (result['oss4sg'], result['goals']['4'], result['targets']['4.1']):
+                    self.assertIsNone(decision['status'])
+                    self.assertEqual(decision['technical_status'], 'incomplete')
 
 
 class ReadyRunner(fixtures.FakeRunner):
