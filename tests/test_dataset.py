@@ -3,6 +3,7 @@ import csv
 import json
 import re
 import unittest
+import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
@@ -53,6 +54,29 @@ class SnapshotTests(unittest.TestCase):
         rows = re.findall(r"^\| (\d+) \| [^|]+ \| (\d+) \|$", readme, re.MULTILINE)
         self.assertEqual(len(rows), 17)
         self.assertEqual({int(k): int(v) for k, v in rows}, {g: counts[g] for g in range(1, 18)})
+
+    def test_svg_goal_totals(self):
+        counts = Counter(goal for project in self.projects for goal in project["sdgs"])
+        ns = {"svg": "http://www.w3.org/2000/svg"}
+        for theme in ("light", "dark"):
+            path = ROOT / "assets" / f"sdg-projects-{theme}.svg"
+            texts = ET.parse(path).findall(".//svg:text", ns)
+            # Match each visible label to the count on the same baseline.
+            labels = []
+            values = {}
+            for text in texts:
+                span = text.find("svg:tspan", ns)
+                value = (text.text or "").strip()
+                if span is not None:
+                    labels.append((int(span.text.split()[0]), text.get("y")))
+                elif value.isdecimal():
+                    values.setdefault(text.get("y"), []).append(int(value))
+
+            seen = Counter(goal for goal, _ in labels)
+            for goal in set(range(1, 18)) | set(seen):
+                self.assertEqual(seen[goal], int(1 <= goal <= 17), f"{path.name}, goal {goal}")
+            for goal, y in labels:
+                self.assertEqual(values.get(y), [counts[goal]], f"{path.name}, goal {goal}")
 
     def test_history_contains_only_monthly_counts(self):
         for p in self.projects:
