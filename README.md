@@ -170,9 +170,9 @@ The [community measures guide](pipeline/scripts/fingerprint/README.md) documents
 
 ## Contribute
 
-New here? Try [explaining missing data](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues/2), [writing a two-goal example](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues/1) or [testing the charts](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues/3). The [contributor guide](CONTRIBUTING.md) walks through a first pull request and the offline tests.
+New here? You are welcome. Pick any [good first issue](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22): each one has a checklist and says how to check your work. The [contributor guide](CONTRIBUTING.md) walks through a first pull request and the offline tests, and [AGENTS.md](AGENTS.md) gives coding agents the same instructions.
 
-For a larger change, help [test the voting thresholds](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues/4) or [build the human review queue](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues/5).
+Prefer a particular kind of task? Browse issues about [examples](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22examples%22), [tests](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22tests%22), [documentation](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22documentation%22) or [accessibility](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22accessibility%22).
 
 ## Get your project vetted
 

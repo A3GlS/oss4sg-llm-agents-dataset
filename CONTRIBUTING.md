@@ -2,13 +2,16 @@
 
 You can help with one repository, one example or one test. Most contributions only need Git and Python 3.10 or newer. The live discovery pipeline runs separately on a research cluster.
 
+First contribution to open source? You are welcome here. Every open issue is a starter task with a checklist and a way to check your work, and questions on any issue are welcome. Using a coding agent? Point it at [AGENTS.md](AGENTS.md).
+
 ## Choose a first task
 
 | If you like… | Start here |
 | --- | --- |
-| Writing examples | [Find projects that serve both health and education](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues/1) |
-| Explaining data | [Show how to interpret a missing measurement](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues/2) |
-| Python tests | [Check both SDG charts against the dataset](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues/3) |
+| Writing examples | [Issues labelled `examples`](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22examples%22) |
+| Explaining data | [Issues labelled `documentation`](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22documentation%22) |
+| Python tests | [Issues labelled `tests`](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22tests%22) |
+| Accessibility | [Issues labelled `accessibility`](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22accessibility%22) |
 
 See [open starter tasks](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/labels/good%20first%20issue) or [all requests for help](https://github.com/MohamadAshrafSalama/oss4sg-llm-agents-dataset/labels/help%20wanted). Check recent comments for work in progress. A short comment about what you plan to try helps avoid duplicate work. Questions and draft pull requests are welcome.
 
